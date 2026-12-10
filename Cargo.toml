@@ -5,3 +5,7 @@ edition = "2024"
 
 [dependencies]
 laravel-rust = { version = "0.2.0", default-features = false }
+serde = { version = "1.0.229", features = ["derive"] }
+
+[dev-dependencies]
+laravel-rust = { version = "0.2.0", default-features = false, features = ["minijinja"] }

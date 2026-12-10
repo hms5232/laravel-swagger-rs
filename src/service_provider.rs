@@ -1,3 +1,4 @@
+use crate::SwaggerConfig;
 use laravel::config::{Config, Env};
 use laravel::container::{Container, Registrar};
 use laravel::foundation::ServiceProvider;
@@ -11,7 +12,18 @@ impl ServiceProvider for LaravelSwaggerServiceProvider {
     }
 
     fn register(&self, app: &mut Registrar) {
-        // Register services, routes, views, commands, and more...
+        let config = app.config().section::<SwaggerConfig>().clone();
+        if !config.enabled {
+            return;
+        }
+
+        // register routes
+        app.routing()
+            .web(move |route| crate::route::register(route, &config));
+
+        // views namespace
+        app.views()
+            .namespace("swagger", laravel::embed!("resources/views"));
     }
 
     async fn boot(&self, app: &Container) -> laravel::Result<()> {

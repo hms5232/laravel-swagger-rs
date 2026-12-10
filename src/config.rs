@@ -97,3 +97,12 @@ pub struct SwaggerConfig {
     pub editor_monaco_override_get_worker: bool,
     // TODO: middleware
 }
+
+/// Get URL of OpenAPI index
+pub(crate) fn spec_index_url(config: &SwaggerConfig) -> String {
+    let path = format!("{}/{}", config.doc_path, config.index);
+    match &config.file_url {
+        Some(base) => format!("{}/{}", base.trim_end_matches('/'), path),
+        None => laravel::url::to(path.as_str()),
+    }
+}
