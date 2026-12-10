@@ -15,7 +15,7 @@ Origin source file: https://swagger.io/docs/open-source-tools/swagger-ui/usage/i
             name="description"
             content="SwaggerUI"
     />
-    <title>{{ title|default(app_name) }} - SwaggerUI</title>
+    <title>{{ title or app_name }} - SwaggerUI</title>
     <link rel="stylesheet" href="https://unpkg.com/swagger-ui-dist@{{ ver }}/swagger-ui.css" />
 </head>
 <body>
