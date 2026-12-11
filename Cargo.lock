@@ -1953,6 +1953,7 @@ name = "laravel-swagger-rs"
 version = "0.1.0"
 dependencies = [
  "laravel-rust",
+ "semver",
 ]
 
 [[package]]

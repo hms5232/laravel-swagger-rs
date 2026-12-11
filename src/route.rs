@@ -12,4 +12,11 @@ pub(crate) fn register(route: &mut Router, config: &SwaggerConfig) {
             handler::ui,
         );
     }
+
+    if config.editor_enabled {
+        route.get(
+            &format!("/{}", config.editor_path.trim_matches('/')),
+            handler::editor,
+        );
+    }
 }
