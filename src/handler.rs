@@ -1,19 +1,8 @@
 use crate::SwaggerConfig;
 use laravel::http::File;
-use laravel::prelude::Params;
+use laravel::prelude::{data, Params};
 use laravel::view::{View, view};
-use serde::Serialize;
 use std::path::{Component, Path};
-
-/// Data for the Swagger UI page.
-#[derive(Serialize)]
-struct UiData {
-    /// version
-    ver: String,
-    title: Option<String>,
-    /// URL of OpenAPI file.
-    spec_url: String,
-}
 
 /// `GET /swagger`: the Swagger UI page.
 pub async fn ui() -> View {
@@ -21,10 +10,10 @@ pub async fn ui() -> View {
     let swagger_config = config.section::<SwaggerConfig>();
     view(
         "swagger::ui",
-        UiData {
-            ver: swagger_config.ui_version.clone(),
-            title: swagger_config.ui_title.clone(),
-            spec_url: crate::config::spec_index_url(&swagger_config),
+        data! {
+            ver => swagger_config.ui_version.clone(),
+            title => swagger_config.ui_title.clone(),
+            spec_url => crate::config::spec_index_url(&swagger_config),
         },
     )
 }
