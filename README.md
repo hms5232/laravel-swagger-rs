@@ -1,28 +1,30 @@
 # laravel-swagger-rs
-Rust version of laravel-swagger for Laravel Rust.
+Rust version of [laravel-swagger](https://github.com/hms5232/laravel-swagger) for [Laravel Rust](https://laravel.com/rust/docs/installation).
 
 ## Installation
 
 ```bash
-cargo add laravel-swagger-rs --git https://github.com/hms5232/laravel-swagger-rs.git
+cargo add laravel-swagger --git https://github.com/hms5232/laravel-swagger-rs.git
 ```
 
 or edit `Cargo.toml`:
 
 ```toml
 [dependencies]
-laravel-swagger-rs = { version = "0.1.0", git = "https://github.com/hms5232/laravel-swagger-rs.git" }
+laravel-swagger = { version = "0.1.0", git = "https://github.com/hms5232/laravel-swagger-rs.git" }
 ```
 
 then register provider in `src/app.rs`:
 
 ```rust
-use laravel_swagger_rs::LaravelSwaggerServiceProvider;
-
 use laravel::Application;
 
 Application::configure()
     .with_providers(|providers| {
-        providers.add(laravel_swagger_rs::LaravelSwaggerServiceProvider);
+        providers.add(laravel_swagger::LaravelSwaggerServiceProvider);
     })
 ```
+
+## LICENSE
+
+[MIT](LICENSE)

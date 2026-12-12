@@ -1949,7 +1949,7 @@ dependencies = [
 ]
 
 [[package]]
-name = "laravel-swagger-rs"
+name = "laravel-swagger"
 version = "0.1.0"
 dependencies = [
  "laravel-rust",

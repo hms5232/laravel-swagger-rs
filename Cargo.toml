@@ -1,7 +1,11 @@
 [package]
-name = "laravel-swagger-rs"
+name = "laravel-swagger"
 version = "0.1.0"
 edition = "2024"
+license = "MIT"
+authors = ["hms5232 <hms5232@hhming.moe>"]
+description = "Rust version of laravel-swagger for Laravel Rust."
+repository = "https://github.com/hms5232/laravel-swagger-rs"
 
 [dependencies]
 laravel-rust = { version = "0.2.0", default-features = false }
