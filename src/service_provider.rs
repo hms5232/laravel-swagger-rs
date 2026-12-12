@@ -18,8 +18,11 @@ impl ServiceProvider for LaravelSwaggerServiceProvider {
         }
 
         // register routes
-        app.routing()
-            .web(move |route| crate::route::register(route, &config));
+        app.routing().web(move |route| {
+            route
+                .middleware(config.middleware.clone())
+                .group(|route| crate::route::register(route, &config));
+        });
 
         // views namespace
         app.views()

@@ -98,7 +98,23 @@ pub struct SwaggerConfig {
     /// See more: https://github.com/hms5232/laravel-swagger/issues/1#issuecomment-3794011671
     #[env("LARAVEL_SWAGGER_EDITOR_MONACO_OVERRIDE_GET_WORKER", default = true)]
     pub editor_monaco_override_get_worker: bool,
-    // TODO: middleware
+
+    /// Middleware to be applied to Swagger routes.
+    ///
+    /// Default is empty.
+    ///
+    /// ## Usage
+    ///
+    /// ```rust,no_run
+    /// use laravel::http::MiddlewareGroup;
+    ///
+    /// Application::configure()
+    ///     .with_config(|config, _| {
+    ///         config.section_mut::<laravel_swagger::SwaggerConfig>().middleware =
+    ///             MiddlewareGroup::new().with(/* your middleware */);
+    ///     })
+    /// ```
+    pub middleware: laravel::http::MiddlewareGroup,
 }
 
 /// Get URL of OpenAPI index
