@@ -1,6 +1,9 @@
 use laravel::config::Section;
 use std::path::PathBuf;
 
+/// Swagger Editor switched to Monaco since v5.0.0-alpha.0
+pub const MONACO_EDITOR_MAJOR: u64 = 5;
+
 /// Configuration for the Laravel Swagger package.
 #[derive(Clone, Debug, Section)]
 pub struct SwaggerConfig {
@@ -68,8 +71,8 @@ pub struct SwaggerConfig {
     #[env("LARAVEL_SWAGGER_UI_TITLE")]
     pub ui_title: Option<String>,
     /// Specify which Swagger UI version should be used.
-    #[env("LARAVEL_SWAGGER_UI_VERSION", default = "5.31.0")]
-    pub ui_version: String,
+    #[env("LARAVEL_SWAGGER_UI_VERSION", default = semver::Version::new(5, 31, 0))]
+    pub ui_version: semver::Version,
 
     /// Laravel Swagger Editor Switch
     ///
@@ -87,8 +90,8 @@ pub struct SwaggerConfig {
     /// Specify which Swagger Editor version should be used.
     ///
     /// Leave it None if you want to use the default version of laravel-swagger.
-    #[env("LARAVEL_SWAGGER_EDITOR_VERSION", default = "5.0.3")]
-    pub editor_version: String,
+    #[env("LARAVEL_SWAGGER_EDITOR_VERSION", default = semver::Version::new(5, 0, 3))]
+    pub editor_version: semver::Version,
     /// Override getWorker().
     /// Used only when editor version is v5 or greater.
     ///

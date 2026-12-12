@@ -11,7 +11,7 @@ pub async fn ui() -> View {
     view(
         "swagger::ui",
         data! {
-            ver => swagger_config.ui_version.clone(),
+            ver => swagger_config.ui_version.to_string(),
             title => swagger_config.ui_title.clone(),
             spec_url => crate::config::spec_index_url(&swagger_config),
         },
@@ -22,15 +22,14 @@ pub async fn ui() -> View {
 pub async fn editor() -> View {
     let config = laravel::config();
     let swagger_config = config.section::<SwaggerConfig>();
-    let version = semver::Version::parse(&swagger_config.editor_version)
-        .unwrap_or_else(|_err| semver::Version::new(5, 0, 3));
+    let version = &swagger_config.editor_version;
     let data = data! {
             ver => version.to_string(),
             title => swagger_config.editor_title.clone(),
             spec_url => crate::config::spec_index_url(&swagger_config),
             monaco_override_get_worker => swagger_config.editor_monaco_override_get_worker,
     };
-    let view_name = if version.ge(&semver::Version::parse("5.0.0-alpha.0").unwrap()) {
+    let view_name = if version.major.ge(&crate::config::MONACO_EDITOR_MAJOR) {
         "swagger::editor-monaco"
     } else {
         "swagger::editor"
