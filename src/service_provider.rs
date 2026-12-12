@@ -26,7 +26,7 @@ impl ServiceProvider for LaravelSwaggerServiceProvider {
             .namespace("swagger", laravel::embed!("resources/views"));
     }
 
-    async fn boot(&self, app: &Container) -> laravel::Result<()> {
+    async fn boot(&self, _app: &Container) -> laravel::Result<()> {
         // Validate configuration or run startup checks...
 
         Ok(())

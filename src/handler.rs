@@ -4,7 +4,7 @@ use laravel::prelude::{Params, data};
 use laravel::view::{View, view};
 use std::path::{Component, Path};
 
-/// `GET /swagger`: the Swagger UI page.
+/// Swagger UI page.
 pub async fn ui() -> View {
     let config = laravel::config();
     let swagger_config = config.section::<SwaggerConfig>();
@@ -18,7 +18,7 @@ pub async fn ui() -> View {
     )
 }
 
-/// `GET /swagger-editor`: the Swagger Editor page.
+/// Swagger Editor page.
 pub async fn editor() -> View {
     let config = laravel::config();
     let swagger_config = config.section::<SwaggerConfig>();
@@ -38,7 +38,7 @@ pub async fn editor() -> View {
     view(view_name, data)
 }
 
-/// `GET /swagger-doc/{*path}`: an OpenAPI file from the storage folder.
+/// an OpenAPI file from the storage folder.
 pub async fn file(Params(path): Params<String>) -> laravel::Result<File> {
     let requested = Path::new(&path);
 
