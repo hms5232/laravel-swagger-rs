@@ -6,6 +6,10 @@ license = "MIT"
 authors = ["hms5232 <hms5232@hhming.moe>"]
 description = "Serve your OpenAPI JSON or YAML files with Swagger UI and Swagger Editor in Laravel Rust."
 repository = "https://github.com/hms5232/laravel-swagger-rs"
+keywords = ["laravel", "swagger", "openapi", "swagger-ui", "swagger-editor"]
+categories = ["web-programming"]
+include = ["src/**", "resources/**", "README.md", "LICENSE"]
+rust-version = "1.99"
 
 [dependencies]
 laravel-rust = { version = "0.2.0", default-features = false }
