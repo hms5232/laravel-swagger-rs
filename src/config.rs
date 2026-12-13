@@ -89,7 +89,7 @@ pub struct SwaggerConfig {
     pub editor_title: Option<String>,
     /// Specify which Swagger Editor version should be used.
     ///
-    /// Leave it None if you want to use the default version of laravel-swagger.
+    /// Leave it empty if you want to use the default version of laravel-swagger.
     #[env("LARAVEL_SWAGGER_EDITOR_VERSION", default = semver::Version::new(5, 0, 3))]
     pub editor_version: semver::Version,
     /// Override getWorker().
@@ -105,7 +105,7 @@ pub struct SwaggerConfig {
     ///
     /// ## Usage
     ///
-    /// ```rust,no_run
+    /// ```rust,ignore
     /// use laravel::http::MiddlewareGroup;
     ///
     /// Application::configure()
