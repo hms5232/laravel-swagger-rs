@@ -13,7 +13,7 @@ pub async fn ui() -> View {
         data! {
             ver => swagger_config.ui_version.to_string(),
             title => swagger_config.ui_title.clone(),
-            spec_url => crate::config::spec_index_url(&swagger_config),
+            spec_url => crate::config::spec_index_url(swagger_config),
         },
     )
 }
@@ -26,7 +26,7 @@ pub async fn editor() -> View {
     let data = data! {
             ver => version.to_string(),
             title => swagger_config.editor_title.clone(),
-            spec_url => crate::config::spec_index_url(&swagger_config),
+            spec_url => crate::config::spec_index_url(swagger_config),
             monaco_override_get_worker => swagger_config.editor_monaco_override_get_worker,
     };
     let view_name = if version.major.ge(&crate::config::MONACO_EDITOR_MAJOR) {

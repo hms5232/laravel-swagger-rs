@@ -93,6 +93,18 @@ This package follows [hms5232/laravel-swagger](https://github.com/hms5232/larave
 
 See [`SwaggerConfig`](src/config.rs) for details of each option.
 
+## Development
+
+[![prek](https://raw.githubusercontent.com/j178/prek/main/docs/assets/badge.svg)](https://github.com/j178/prek)
+
+This project use [prek](https://github.com/j178/prek) for Git hooks.
+
+After prek installed, run the following command to install hooks:
+
+```bash
+prek install
+```
+
 ## LICENSE
 
 [MIT](LICENSE)
