@@ -3,6 +3,21 @@ use laravel::config::{Config, Env};
 use laravel::container::{Container, Registrar};
 use laravel::foundation::ServiceProvider;
 
+/// Laravel Swagger Service Provider
+///
+/// # Examples
+///
+/// ```rust, no_run
+/// use laravel::Application;
+///
+/// # fn main() {
+/// Application::configure()
+///     .with_providers(|providers| {
+///         providers.add(laravel_swagger::LaravelSwaggerServiceProvider);
+///     })
+/// #       .run();
+/// # }
+// //! ```
 pub struct LaravelSwaggerServiceProvider;
 
 impl ServiceProvider for LaravelSwaggerServiceProvider {

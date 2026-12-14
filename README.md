@@ -1,20 +1,16 @@
 # laravel-swagger-rs
 
-Serve your OpenAPI JSON or YAML files with Swagger UI and Swagger Editor in Laravel Rust.
+[![Crates.io Version](https://img.shields.io/crates/v/laravel-swagger?logo=rust)](https://crates.io/crates/laravel-swagger)
+![Supported Laravel Rust Version](https://img.shields.io/badge/dynamic/toml?url=https%3A%2F%2Fraw.githubusercontent.com%2Fhms5232%2Flaravel-swagger-rs%2Frefs%2Fheads%2Fmain%2FCargo.toml&query=%24.dependencies.laravel-rust.version&logo=laravel&label=Laravel%20Rust%20Version&labelColor=%23484742&color=%23f53003)
+
+Serve your OpenAPI JSON or YAML files with [Swagger UI](https://swagger.io/open-source/swagger-ui/) and [Swagger Editor](https://swagger.io/open-source/swagger-editor/) in Laravel Rust.
 
 Rust version of [laravel-swagger](https://github.com/hms5232/laravel-swagger) for [Laravel Rust](https://laravel.com/rust/docs/installation).
 
 ## Installation
 
 ```bash
-cargo add laravel-swagger --git https://github.com/hms5232/laravel-swagger-rs.git
-```
-
-or edit `Cargo.toml`:
-
-```toml
-[dependencies]
-laravel-swagger = { version = "0.1.0", git = "https://github.com/hms5232/laravel-swagger-rs.git" }
+cargo add laravel-swagger
 ```
 
 then register provider in `src/app.rs`:
@@ -55,7 +51,7 @@ Application::configure()
 ### Configuration
 
 Every option is read from an environment variable, such as `LARAVEL_SWAGGER_UI_PATH` or `LARAVEL_SWAGGER_EDITOR_VERSION`.
-See [`SwaggerConfig`](src/config.rs) for the full list, defaults, and descriptions.
+See [`SwaggerConfig`](https://docs.rs/laravel-swagger/latest/laravel_swagger/struct.SwaggerConfig.html) for the full list, defaults, and descriptions.
 
 You may also override options in `src/app.rs` with `with_config`:
 
@@ -78,6 +74,7 @@ use laravel_swagger::SwaggerConfig;
 Application::configure()
     .with_config(|config, _| {
         config.section_mut::<SwaggerConfig>().middleware = MiddlewareGroup::new()
+            // for example, add authentication middleware if authentication is required
             .with(Authenticate);
     })
 ```

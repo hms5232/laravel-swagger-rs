@@ -95,7 +95,7 @@ pub struct SwaggerConfig {
     /// Override getWorker().
     /// Used only when editor version is v5 or greater.
     ///
-    /// See more: https://github.com/hms5232/laravel-swagger/issues/1#issuecomment-3794011671
+    /// See more: <https://github.com/hms5232/laravel-swagger/issues/1#issuecomment-3794011671>
     #[env("LARAVEL_SWAGGER_EDITOR_MONACO_OVERRIDE_GET_WORKER", default = true)]
     pub editor_monaco_override_get_worker: bool,
 
@@ -103,16 +103,21 @@ pub struct SwaggerConfig {
     ///
     /// Default is empty.
     ///
-    /// ## Usage
+    /// ## Examples
     ///
-    /// ```rust,ignore
+    /// ```rust, no_run
+    /// // src/app.rs
+    ///
+    /// use laravel::Application;
     /// use laravel::http::MiddlewareGroup;
     ///
     /// Application::configure()
     ///     .with_config(|config, _| {
     ///         config.section_mut::<laravel_swagger::SwaggerConfig>().middleware =
-    ///             MiddlewareGroup::new().with(/* your middleware */);
+    ///             // for example, add authentication middleware if authentication is required
+    ///             MiddlewareGroup::new().with(laravel::auth::Authenticate);
     ///     })
+    /// #       .run();
     /// ```
     pub middleware: laravel::http::MiddlewareGroup,
 }
