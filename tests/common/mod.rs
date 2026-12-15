@@ -1,7 +1,9 @@
+#![allow(dead_code)]
+
 use laravel::foundation::ApplicationBuilder;
 use laravel::testing::prelude::*;
 use laravel_swagger::LaravelSwaggerServiceProvider;
-use std::path::PathBuf;
+use std::path::{Path, PathBuf};
 
 /// Configure a test application with Laravel Swagger installed.
 pub fn configure() -> ApplicationBuilder {
@@ -61,7 +63,11 @@ impl TestApp {
         Self {
             builder: self.builder.with_envs([(
                 "LARAVEL_SWAGGER_FOLDER",
-                concat!(env!("CARGO_MANIFEST_DIR"), "/tests/fixtures"),
+                Path::new(env!("CARGO_MANIFEST_DIR"))
+                    .join("tests")
+                    .join("fixtures")
+                    .to_str()
+                    .unwrap(),
             )]),
         }
     }
