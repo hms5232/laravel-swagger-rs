@@ -17,7 +17,7 @@ async fn default_route() {
     let app = common::TestApp::default().create();
     let response = app.get("/swagger").await;
     response.assert_status(200);
-    response.assert_see("hms5232/laravel-swagger-rs");
+    response.assert_see("SwaggerUIBundle");
 }
 
 #[laravel::test]
@@ -29,6 +29,7 @@ async fn custom_route() {
     response.assert_status(404);
     let response = app.get("/swagger-ui").await;
     response.assert_status(200);
+    response.assert_see("SwaggerUIBundle");
 }
 
 #[laravel::test]
@@ -49,7 +50,9 @@ async fn custom_index_file() {
 
     let response = app.get("/swagger").await;
     response.assert_status(200);
-    response.assert_see("hms5232/laravel-swagger-rs");
+    response.assert_see("SwaggerUIBundle");
+    response.assert_see("index.yaml");
+    response.assert_dont_see("openapi.yaml");
 
     std::fs::rename(custom_index, default_index).expect("failed to rename back");
 }
@@ -62,7 +65,8 @@ async fn specify_version() {
 
     let response = app.get("/swagger").await;
     response.assert_status(200);
-    response.assert_see("5.36.0");
+    response.assert_see("SwaggerUIBundle");
+    response.assert_see("swagger-ui-dist@5.36.0");
 }
 
 #[laravel::test]
