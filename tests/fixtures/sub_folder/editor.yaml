@@ -1,0 +1,10 @@
+get:
+  tags:
+    - editor
+  summary: Swagger Editor
+  responses:
+    '200':
+      description: return view of Swagger Editor
+      content:
+        text/html:
+          example: <div id="swagger-editor"></div>

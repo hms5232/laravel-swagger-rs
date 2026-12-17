@@ -43,3 +43,5 @@ paths:
             text/yaml:
               example: |
                 openapi: 3.0.3
+  /swagger-editor:
+    $ref: "sub_folder/editor.yaml"
