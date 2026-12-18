@@ -12,9 +12,11 @@ async fn path_traversal() {
     response.assert_status(404);
     let response = app.get("/swagger-docs/../../Cargo.toml").await;
     response.assert_status(404);
-    let response = app.get("/swagger-docs/../../.env").await;
+    let response = app.get("/swagger-docs/sub_folder%2feditor.yaml").await;
+    response.assert_status(200);
+    let response = app.get("/swagger-docs/..%2f..%2fCargo.toml").await;
     response.assert_status(404);
-    let response = app.get("/swagger-docs/..%2..%2.env").await;
+    let response = app.get("/swagger-docs/%2e%2e/%2e%2e/Cargo.toml").await;
     response.assert_status(404);
 }
 
