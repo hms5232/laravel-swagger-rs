@@ -2,7 +2,7 @@
 
 use laravel::foundation::ApplicationBuilder;
 use laravel::testing::prelude::*;
-use laravel_swagger::LaravelSwaggerServiceProvider;
+use laravel_swagger::{LaravelSwaggerServiceProvider, SwaggerConfig};
 use std::path::{Path, PathBuf};
 
 /// Configure a test application with Laravel Swagger installed.
@@ -75,6 +75,16 @@ impl TestApp {
     /// Create a test application with Laravel Swagger enabled and test fixture folder.
     pub fn default() -> Self {
         Self::new().fixture_folder()
+    }
+
+    /// Add middleware to Laravel Swagger config
+    pub fn middleware(self, middleware: impl laravel::http::IntoMiddleware + 'static) -> Self {
+        Self {
+            builder: self.builder.with_config(|config, _| {
+                config.section_mut::<SwaggerConfig>().middleware =
+                    laravel::http::MiddlewareGroup::new().with(middleware);
+            }),
+        }
     }
 }
 
