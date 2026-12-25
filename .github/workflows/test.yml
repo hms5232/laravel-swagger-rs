@@ -1,0 +1,70 @@
+name: Test
+
+on:
+  push:
+    branches: [ "main" ]
+  pull_request:
+    branches: [ "main" ]
+
+env:
+  CARGO_TERM_COLOR: always
+
+jobs:
+  test:
+    name: laravel-rust ${{ matrix.laravel-rust }} on ${{ matrix.os }}
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ ubuntu-latest, windows-latest, macos-latest ]
+        laravel-rust:
+          - "0.2"
+          - "0.3"
+          - "0.4"
+          - "0.5"
+    steps:
+      - uses: actions/checkout@v7
+      - uses: Swatinem/rust-cache@v2
+        with:
+          key: ${{ matrix.os }}-${{ matrix.laravel-rust }}
+      - name: Set laravel-rust version
+        run: cargo add --dev laravel-rust@${{ matrix.laravel-rust }}
+      - run: cargo tree -i laravel-rust --depth 1
+      - name: Run tests
+        run: cargo test --workspace --all-features --verbose
+
+  test-minimal:
+    name: laravel-rust minimal on ${{ matrix.os }}
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ ubuntu-latest ]
+    steps:
+      - uses: actions/checkout@v7
+      - name: Install minimal nightly Rust
+        run: |
+          rustup toolchain install nightly --profile minimal
+          cargo +nightly update -Z direct-minimal-versions
+      - uses: Swatinem/rust-cache@v2
+        with:
+          key: ${{ matrix.os }}-minimal
+      - run: cargo tree -i laravel-rust --depth 1
+      - name: Run tests
+        run: cargo test --workspace --all-features --verbose
+
+  msrv:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: cargo-bins/cargo-binstall@main
+        with:
+          version: "1.31.0"
+      - name: Install cargo-msrv
+        run: cargo binstall --no-confirm cargo-msrv
+      - name: Validate MSRV of library
+        id: validate_msrv
+        run: cargo msrv verify --all-features --ignore-lockfile -- cargo check
+      - name: Find MSRV of library
+        if: ${{ failure() && steps.validate_msrv.conclusion == 'failure' }}
+        run: cargo msrv find --all-features --ignore-lockfile -- cargo check
