@@ -10,30 +10,35 @@ env:
   CARGO_TERM_COLOR: always
 
 jobs:
-  test:
+  test-current:
     name: laravel-rust ${{ matrix.laravel-rust }} on ${{ matrix.os }}
-    runs-on: ${{ matrix.os }}
     strategy:
       fail-fast: false
       matrix:
         os: [ ubuntu-latest, windows-latest, macos-latest ]
+        laravel-rust:
+          - "0.7"
+    uses: ./.github/workflows/reusable-test.yml
+    with:
+      version: ${{ matrix.laravel-rust }}
+      os: ${{ matrix.os }}
+
+  test-older:
+    name: laravel-rust ${{ matrix.laravel-rust }} on ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ ubuntu-latest ]
         laravel-rust:
           - "0.2"
           - "0.3"
           - "0.4"
           - "0.5"
           - "0.6"
-          - "0.7"
-    steps:
-      - uses: actions/checkout@v7
-      - uses: Swatinem/rust-cache@v2
-        with:
-          key: ${{ matrix.os }}-${{ matrix.laravel-rust }}
-      - name: Set laravel-rust version
-        run: cargo add --dev laravel-rust@${{ matrix.laravel-rust }}
-      - run: cargo tree -i laravel-rust --depth 1
-      - name: Run tests
-        run: cargo test --workspace --all-features --verbose
+    uses: ./.github/workflows/reusable-test.yml
+    with:
+      version: ${{ matrix.laravel-rust }}
+      os: ${{ matrix.os }}
 
   test-minimal:
     name: laravel-rust minimal on ${{ matrix.os }}

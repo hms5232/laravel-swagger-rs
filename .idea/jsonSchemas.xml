@@ -20,6 +20,9 @@
                   <Item>
                     <option name="path" value=".github/workflows/lint.yml" />
                   </Item>
+                  <Item>
+                    <option name="path" value=".github/workflows/reusable-test.yml" />
+                  </Item>
                 </list>
               </option>
             </SchemaInfo>
